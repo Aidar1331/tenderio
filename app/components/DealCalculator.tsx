@@ -1,43 +1,59 @@
 "use client";
 
-import { useId, useState } from "react";
-
-const guaranteeOptions = [
-  "На участие",
-  "На исполнение контракта",
-  "На возврат аванса",
-  "На гарантийные обязательства",
-  "Для коммерческого договора",
-];
+import { FormEvent, useId, useState } from "react";
 
 const laws = ["44-ФЗ", "223-ФЗ", "615-ПП", "Другое"];
 
-const formatMoney = (value: number) =>
-  new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value) + " ₽";
+type FieldName = "inn" | "phone";
 
 export default function DealCalculator() {
-  const typeId = useId();
-  const amountId = useId();
-  const termId = useId();
+  const innId = useId();
+  const purchaseId = useId();
+  const phoneId = useId();
+  const consentId = useId();
   const [law, setLaw] = useState("44-ФЗ");
-  const [type, setType] = useState(guaranteeOptions[1]);
-  const [amount, setAmount] = useState(1_500_000);
-  const [term, setTerm] = useState(365);
+  const [inn, setInn] = useState("");
+  const [phone, setPhone] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [prepared, setPrepared] = useState(false);
+
+  function validate(name: FieldName, value: string) {
+    const digits = value.replace(/\D/g, "");
+    let message = "";
+
+    if (name === "inn" && digits.length !== 10 && digits.length !== 12) {
+      message = "Введите 10 или 12 цифр ИНН";
+    }
+
+    if (name === "phone" && digits.length < 10) {
+      message = "Введите номер телефона полностью";
+    }
+
+    setErrors((current) => ({ ...current, [name]: message }));
+    return !message;
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const innValid = validate("inn", inn);
+    const phoneValid = validate("phone", phone);
+    setPrepared(innValid && phoneValid);
+  }
 
   return (
-    <div className="deal-calculator" aria-labelledby="calculator-title">
+    <form className="deal-calculator" onSubmit={handleSubmit} aria-labelledby="calculator-title">
       <div className="calculator-head">
         <div>
-          <span className="panel-kicker">Пульт сделки</span>
-          <h2 id="calculator-title">Параметры гарантии</h2>
+          <span className="panel-kicker">Решение на старте</span>
+          <h2 id="calculator-title">Получить предварительное предложение</h2>
         </div>
         <span className="calculator-status">
-          <span aria-hidden="true" /> Предварительно
+          <span aria-hidden="true" /> Онлайн
         </span>
       </div>
 
       <fieldset className="law-fieldset">
-        <legend>Основание</legend>
+        <legend>Основание гарантии</legend>
         <div className="law-options">
           {laws.map((item) => (
             <label className={law === item ? "is-selected" : ""} key={item}>
@@ -54,69 +70,87 @@ export default function DealCalculator() {
         </div>
       </fieldset>
 
-      <div className="calculator-field">
-        <label htmlFor={typeId}>Вид гарантии</label>
-        <div className="select-wrap">
-          <select id={typeId} value={type} onChange={(event) => setType(event.target.value)}>
-            {guaranteeOptions.map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
+      <div className="calculator-fields">
+        <div className="form-field">
+          <label htmlFor={innId}>ИНН</label>
+          <input
+            id={innId}
+            name="inn"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={12}
+            placeholder="10 или 12 цифр"
+            value={inn}
+            aria-invalid={Boolean(errors.inn)}
+            aria-describedby={errors.inn ? `${innId}-error` : undefined}
+            onChange={(event) => {
+              setInn(event.target.value.replace(/\D/g, "").slice(0, 12));
+              setPrepared(false);
+            }}
+            onBlur={(event) => validate("inn", event.target.value)}
+            required
+          />
+          {errors.inn ? (
+            <span className="field-error" id={`${innId}-error`} role="alert">
+              {errors.inn}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="form-field">
+          <label htmlFor={purchaseId}>Номер закупки</label>
+          <input
+            id={purchaseId}
+            name="purchase"
+            placeholder="Если уже известен"
+            onChange={() => setPrepared(false)}
+          />
+        </div>
+
+        <div className="form-field form-field-wide">
+          <label htmlFor={phoneId}>Телефон</label>
+          <input
+            id={phoneId}
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+7 900 000-00-00"
+            value={phone}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
+            onChange={(event) => {
+              setPhone(event.target.value);
+              setPrepared(false);
+            }}
+            onBlur={(event) => validate("phone", event.target.value)}
+            required
+          />
+          {errors.phone ? (
+            <span className="field-error" id={`${phoneId}-error`} role="alert">
+              {errors.phone}
+            </span>
+          ) : null}
         </div>
       </div>
 
-      <div className="range-field">
-        <div className="range-head">
-          <label htmlFor={amountId}>Сумма гарантии</label>
-          <output htmlFor={amountId}>{formatMoney(amount)}</output>
-        </div>
-        <input
-          id={amountId}
-          type="range"
-          min="100000"
-          max="30000000"
-          step="50000"
-          value={amount}
-          onChange={(event) => setAmount(Number(event.target.value))}
-        />
-        <div className="range-scale" aria-hidden="true">
-          <span>100 тыс.</span>
-          <span>30 млн</span>
-        </div>
-      </div>
+      <label className="consent" htmlFor={consentId}>
+        <input id={consentId} name="consent" type="checkbox" required />
+        <span>Согласен на обработку данных для ответа на запрос</span>
+      </label>
 
-      <div className="range-field">
-        <div className="range-head">
-          <label htmlFor={termId}>Срок</label>
-          <output htmlFor={termId}>{term} дней</output>
-        </div>
-        <input
-          id={termId}
-          type="range"
-          min="30"
-          max="1500"
-          step="5"
-          value={term}
-          onChange={(event) => setTerm(Number(event.target.value))}
-        />
-        <div className="range-scale" aria-hidden="true">
-          <span>30 дней</span>
-          <span>до 1 500 дней</span>
-        </div>
-      </div>
+      <button className="button button-calculator" type="submit">
+        Получить предложение <span aria-hidden="true">→</span>
+      </button>
 
-      <div className="calculation-summary" role="status" aria-live="polite">
-        <span>Собрано</span>
-        <p>{type} · {law}</p>
-        <strong>{formatMoney(amount)} · {term} дней</strong>
-      </div>
-
-      <a className="button button-calculator" href="#request">
-        Получить предварительный расчёт <span aria-hidden="true">→</span>
-      </a>
-      <p className="calculator-note">
-        Итоговое решение и условия определяет банк после проверки документов.
-      </p>
-    </div>
+      {prepared ? (
+        <div className="form-status" role="status">
+          <strong>Поля заполнены.</strong>
+          <span>Перед запуском к форме подключается CRM или почта компании.</span>
+        </div>
+      ) : (
+        <p className="calculator-note">Без обязательств. Данные защищены.</p>
+      )}
+    </form>
   );
 }
