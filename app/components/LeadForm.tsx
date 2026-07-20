@@ -2,59 +2,88 @@
 
 import { FormEvent, useId, useState } from "react";
 
-type FieldName = "inn" | "phone";
+type LeadFormProps = {
+  context: "hero" | "final";
+  title: string;
+  description: string;
+  buttonLabel: string;
+};
 
-export default function LeadForm() {
+type FieldName = "name" | "phone";
+
+export default function LeadForm({ context, title, description, buttonLabel }: LeadFormProps) {
+  const nameId = useId();
   const phoneId = useId();
-  const innId = useId();
-  const purchaseId = useId();
   const consentId = useId();
-  const [inn, setInn] = useState("");
+  const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [prepared, setPrepared] = useState(false);
 
-  function validate(name: FieldName, value: string) {
-    const digits = value.replace(/\D/g, "");
+  function validate(field: FieldName, value: string) {
     let message = "";
 
-    if (name === "inn" && digits.length !== 10 && digits.length !== 12) {
-      message = "Введите 10 или 12 цифр ИНН";
+    if (field === "name" && value.trim().length < 2) {
+      message = "Укажите имя";
     }
 
-    if (name === "phone" && digits.length < 10) {
+    if (field === "phone" && value.replace(/\D/g, "").length < 10) {
       message = "Введите номер телефона полностью";
     }
 
-    setErrors((current) => ({ ...current, [name]: message }));
+    setErrors((current) => ({ ...current, [field]: message }));
     return !message;
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const innValid = validate("inn", inn);
+    const nameValid = validate("name", name);
     const phoneValid = validate("phone", phone);
-    setPrepared(innValid && phoneValid);
+    setPrepared(nameValid && phoneValid);
   }
 
   return (
-    <form className="lead-form" onSubmit={handleSubmit} aria-label="Запрос на расчёт">
-      <div className="lead-form-head">
-        <span className="panel-kicker">Заявка</span>
-        <h3>Рассчитаем под вашу задачу</h3>
-        <p>Три поля — чтобы начать проверку без длинной анкеты.</p>
+    <form className={`lead-form lead-form-${context}`} onSubmit={handleSubmit} noValidate>
+      <div className="lead-form-heading">
+        <span className="form-index">Заявка / 01</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
       </div>
 
-      <div className="form-grid">
-        <div className="form-field form-field-wide">
+      <div className="form-fields">
+        <div className="form-field">
+          <label htmlFor={nameId}>Имя</label>
+          <input
+            id={nameId}
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Как к вам обращаться"
+            value={name}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? `${nameId}-error` : undefined}
+            onChange={(event) => {
+              setName(event.target.value);
+              setPrepared(false);
+            }}
+            onBlur={(event) => validate("name", event.target.value)}
+          />
+          {errors.name ? (
+            <span className="field-error" id={`${nameId}-error`} role="alert">
+              {errors.name}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="form-field">
           <label htmlFor={phoneId}>Телефон</label>
           <input
             id={phoneId}
             name="phone"
             type="tel"
-            autoComplete="tel"
             inputMode="tel"
-            placeholder="+7 900 000-00-00"
+            autoComplete="tel"
+            placeholder="+7 (___) ___-__-__"
             value={phone}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
@@ -63,7 +92,6 @@ export default function LeadForm() {
               setPrepared(false);
             }}
             onBlur={(event) => validate("phone", event.target.value)}
-            required
           />
           {errors.phone ? (
             <span className="field-error" id={`${phoneId}-error`} role="alert">
@@ -71,60 +99,26 @@ export default function LeadForm() {
             </span>
           ) : null}
         </div>
-
-        <div className="form-field">
-          <label htmlFor={innId}>ИНН</label>
-          <input
-            id={innId}
-            name="inn"
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={12}
-            placeholder="10 или 12 цифр"
-            value={inn}
-            aria-invalid={Boolean(errors.inn)}
-            aria-describedby={errors.inn ? `${innId}-error` : undefined}
-            onChange={(event) => {
-              setInn(event.target.value.replace(/\D/g, "").slice(0, 12));
-              setPrepared(false);
-            }}
-            onBlur={(event) => validate("inn", event.target.value)}
-            required
-          />
-          {errors.inn ? (
-            <span className="field-error" id={`${innId}-error`} role="alert">
-              {errors.inn}
-            </span>
-          ) : null}
-        </div>
-
-        <div className="form-field">
-          <label htmlFor={purchaseId}>Номер закупки</label>
-          <input
-            id={purchaseId}
-            name="purchase"
-            placeholder="Если уже известен"
-            onChange={() => setPrepared(false)}
-          />
-        </div>
       </div>
 
       <label className="consent" htmlFor={consentId}>
         <input id={consentId} name="consent" type="checkbox" required />
-        <span>Согласен на обработку данных для ответа на запрос</span>
+        <span>
+          Согласен на обработку контактных данных для ответа на обращение
+        </span>
       </label>
 
       <button className="button button-form" type="submit">
-        Получить предложение <span aria-hidden="true">→</span>
+        {buttonLabel} <span aria-hidden="true">→</span>
       </button>
 
       {prepared ? (
-        <div className="form-status" role="status">
-          <strong>Поля заполнены.</strong>
-          <span>Канал приёма заявок подключается перед запуском сайта.</span>
+        <div className="form-status" role="status" aria-live="polite">
+          <strong>Данные заполнены.</strong>
+          <span>Форма готова к подключению к вашему каналу заявок.</span>
         </div>
       ) : (
-        <p className="form-note">Без обязательств. Итоговые условия определяет банк.</p>
+        <p className="form-note">Без спама и навязчивых звонков.</p>
       )}
     </form>
   );

@@ -1,377 +1,375 @@
-import DealCalculator from "./components/DealCalculator";
 import LeadForm from "./components/LeadForm";
+import RevealOnScroll from "./components/RevealOnScroll";
 
-const controlPoints = [
+const primaryBenefits = [
   {
-    title: "Решение на старте",
-    text: "Проверяем ИНН, закупку и возможные ограничения до полного пакета документов.",
+    index: "01",
+    title: "Банк под конкретную закупку",
+    text: "Учитываем закон, требования заказчика, сумму, срок и финансовые показатели компании.",
   },
   {
-    title: "Подбор банка под задачу",
-    text: "Сравниваем стоимость, требования и условия в одном формате.",
+    index: "02",
+    title: "Подача в подходящие банки",
+    text: "Сравниваем доступные варианты и помогаем выбрать условия без лишней переписки.",
   },
   {
-    title: "Помощь с документами",
-    text: "Заранее замечаем, каких данных не хватает для подачи заявки.",
-  },
-  {
+    index: "03",
     title: "Сопровождение до выдачи",
-    text: "Проверяем проект гарантии и ведём заявку до результата банка.",
+    text: "Проверяем документы и текст гарантии, остаёмся на связи до получения результата.",
   },
+];
+
+const secondaryBenefits = [
+  "Дистанционно по всей России",
+  "Без залога — когда это допускает банк",
+  "Без открытия счёта — если доступно по заявке",
+  "Помощь после отказа банка",
 ];
 
 const guaranteeTypes = [
   {
     number: "01",
-    title: "Участие в закупке",
-    text: "Чтобы подать заявку и подтвердить намерение участвовать.",
-    tag: "Обеспечение заявки",
+    title: "На участие в закупке",
+    text: "Обеспечение заявки участника тендера или конкурса.",
   },
   {
     number: "02",
-    title: "Исполнение контракта",
-    text: "Чтобы подписать контракт после победы в закупке.",
-    tag: "Исполнение",
+    title: "На исполнение контракта",
+    text: "Обеспечение обязательств победителя перед заказчиком.",
   },
   {
     number: "03",
-    title: "Возврат аванса",
-    text: "Чтобы обеспечить обязательства по авансовому платежу.",
-    tag: "Аванс",
+    title: "На возврат аванса",
+    text: "Защита авансового платежа по условиям контракта.",
   },
   {
     number: "04",
-    title: "Гарантийные обязательства",
-    text: "Чтобы закрыть период после выполнения работ или поставки.",
-    tag: "Гарантийный период",
+    title: "На гарантийные обязательства",
+    text: "Обеспечение обязательств на гарантийный период.",
   },
   {
     number: "05",
-    title: "Коммерческий договор",
-    text: "По условиям договора и форме вашего заказчика.",
-    tag: "Коммерческая гарантия",
+    title: "Для коммерческого контракта",
+    text: "Гарантия по требованиям договора и форме заказчика.",
   },
 ];
 
 const processSteps = [
   {
-    title: "Передайте параметры",
-    text: "ИНН, сумма, срок и номер закупки или проект договора.",
+    title: "Обсуждаем задачу",
+    text: "Уточняем требования закупки, условия контракта и желаемый срок.",
   },
   {
-    title: "Получите оценку",
-    text: "Проверим задачу и возможные ограничения до полной подачи.",
+    title: "Проверяем документы",
+    text: "Подсказываем, чего не хватает, и готовим заявку к рассмотрению.",
   },
   {
-    title: "Выберите условия",
-    text: "Сравните доступные предложения банка в одном формате.",
+    title: "Подбираем банк",
+    text: "Направляем заявку в подходящие банки и сравниваем условия.",
   },
   {
-    title: "После одобрения — выпуск",
-    text: "После одобрения банк выставит счёт и выпустит документ.",
+    title: "Согласовываем текст",
+    text: "Сверяем проект гарантии с документацией закупки и требованиями заказчика.",
+  },
+  {
+    title: "Сопровождаем выпуск",
+    text: "Помогаем пройти оставшиеся этапы и получить готовую гарантию.",
   },
 ];
 
-const complexCases = [
-  "Компания зарегистрирована недавно",
-  "Нет опыта похожих контрактов",
-  "Банк уже отказал",
-  "Нужна форма заказчика",
-  "Есть вопросы к отчётности",
-  "До подачи осталось мало времени",
+const refusalChecks = [
+  "Подходит ли выбранный банк под вашу ситуацию",
+  "Есть ли ошибки или недостающие документы",
+  "Учтены ли требования заказчика к тексту",
+  "В какие банки можно обратиться повторно",
+  "Как подготовить новую подачу без действий наугад",
+];
+
+const documents = [
+  "Реквизиты и регистрационные документы компании",
+  "Документы руководителя",
+  "Сведения о закупке или проект контракта",
+  "Финансовые документы по запросу банка",
+  "Дополнительные документы с учётом условий закупки",
 ];
 
 const faqs = [
   {
-    question: "Сколько стоит банковская гарантия?",
+    question: "Можно ли оформить гарантию после отказа?",
     answer:
-      "Стоимость рассчитывает банк. Она зависит от суммы, срока, вида гарантии, условий контракта и показателей компании. Предварительный расчёт можно получить до подачи полного пакета документов.",
+      "Да, возможность повторной подачи зависит от причины отказа и требований других банков. Сначала проверим заявку и документы, затем предложим следующий вариант.",
   },
   {
-    question: "Когда я узнаю предварительный результат?",
+    question: "Нужно ли открывать расчётный счёт в банке?",
     answer:
-      "После проверки ИНН и параметров сделки мы сообщим, какие варианты можно рассматривать и что потребуется дальше. Точный срок выпуска зависит от банка и готовности документов.",
+      "Требования различаются. Подберём доступные варианты с учётом вашей ситуации и заранее сообщим, если открытие счёта необходимо.",
   },
   {
-    question: "Что делать после отказа банка?",
+    question: "Можно ли оформить гарантию дистанционно?",
     answer:
-      "Сначала нужно понять причину. Проверим документы, параметры сделки и требования банка, после чего предложим возможный маршрут без повторной подачи наугад.",
+      "Обычно документы, согласование и выпуск можно пройти без посещения офиса. Если банку потребуется дополнительное действие, предупредим об этом до подачи.",
   },
   {
-    question: "Нужны залог или расчётный счёт?",
+    question: "От чего зависит стоимость гарантии?",
     answer:
-      "Это зависит от суммы, срока и требований конкретного банка. Проверим доступные варианты и сообщим об этих условиях до подачи заявки.",
+      "От суммы и срока гарантии, вида обеспечения, условий банка и финансовых показателей заявителя. Предварительный расчёт подготовим после короткой консультации.",
   },
   {
-    question: "Можно согласовать форму заказчика?",
+    question: "Как проверить, подходит ли текст заказчику?",
     answer:
-      "Банк может рассмотреть правки до выпуска. Форму лучше передать на проверку вместе с параметрами сделки, чтобы учесть требования заранее.",
+      "До выпуска сверим проект гарантии с документацией закупки и требованиями контракта. Специальную форму заказчика лучше передать заранее.",
   },
   {
-    question: "Кто принимает итоговое решение?",
+    question: "Кому оплачивается комиссия?",
     answer:
-      "Гарантию выпускает банк. Он определяет комиссию, состав документов и окончательные условия. Мы готовим заявку и сопровождаем процесс до результата.",
+      "Комиссия за выдачу гарантии оплачивается напрямую на счёт банка после согласования условий.",
   },
 ];
+
+function SectionMarker({ index, dark = false }: { index: string; dark?: boolean }) {
+  return (
+    <div className={`section-marker${dark ? " section-marker-dark" : ""}`} aria-hidden="true">
+      <span>ГС / {index}</span>
+      <i />
+      <b />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
+      <RevealOnScroll />
       <a className="skip-link" href="#main">
         Перейти к содержанию
       </a>
 
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="ТЕНДЕРИО — на главную">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+          <a className="brand" href="#top" aria-label="ГАРАНТ СИТИ — на главную">
+            <span className="brand-symbol" aria-hidden="true">
+              <i />
+              <b />
             </span>
-            <span>ТЕНДЕРИО</span>
+            <span className="brand-copy">
+              <strong>ГАРАНТ СИТИ</strong>
+              <small>Банковские гарантии</small>
+            </span>
           </a>
 
           <nav className="header-nav" aria-label="Основная навигация">
-            <a href="#control">Как работаем</a>
             <a href="#guarantees">Виды гарантий</a>
-            <a href="#process">Этапы</a>
+            <a href="#process">Как оформить</a>
+            <a href="#refusal">После отказа</a>
+            <a href="#documents">Документы</a>
             <a href="#faq">Вопросы</a>
           </nav>
 
-          <a className="button button-small button-header" href="#apply">
-            Получить предложение
-          </a>
+          <div className="header-actions">
+            <a className="header-phone" href="tel:+79378407170">
+              +7 937 840-71-70
+            </a>
+            <a className="button button-header" href="#hero-form">
+              Получить расчёт
+            </a>
+          </div>
         </div>
       </header>
 
       <main id="main">
         <section className="hero" id="top">
+          <div className="hero-route" aria-hidden="true">
+            <span />
+            <i />
+            <b />
+          </div>
+
           <div className="shell hero-layout">
-            <div className="hero-copy">
-              <p className="eyebrow">44-ФЗ · 223-ФЗ · 615-ПП · коммерческие договоры</p>
-              <h1>Решение и расчёт до подачи документов</h1>
+            <div className="hero-copy reveal">
+              <p className="eyebrow">Банковские гарантии · 44‑ФЗ · 223‑ФЗ · 615‑ПП</p>
+              <h1>Банковские гарантии для тендеров и закупок</h1>
               <p className="hero-lead">
-                Проверим задачу по ИНН, подберём банк и сопроводим оформление гарантии
-                до выдачи. Документы и коммуникация — дистанционно.
+                Подберём банк, проверим требования закупки и сопроводим оформление
+                гарантии до выдачи — дистанционно по всей России.
               </p>
 
-              <a className="button button-primary hero-cta" href="#calculator-title">
-                Получить предложение <span aria-hidden="true">→</span>
-              </a>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#hero-form">
+                  Получить расчёт <span aria-hidden="true">→</span>
+                </a>
+                <a className="button button-secondary-dark" href="tel:+79378407170">
+                  Позвонить
+                </a>
+              </div>
 
-              <ul className="hero-benefits" aria-label="Преимущества">
+              <ul className="hero-facts" aria-label="Ключевые условия">
                 <li>
-                  <span aria-hidden="true">✓</span>
-                  Предварительная оценка по ИНН
+                  <span>01</span>
+                  <strong>Предварительный расчёт</strong>
+                  <small>в день обращения</small>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span>
-                  Оплата комиссии строго на счёт банка
+                  <span>02</span>
+                  <strong>Подача заявки</strong>
+                  <small>в подходящие банки</small>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span>
-                  Проверка проекта до выпуска
+                  <span>03</span>
+                  <strong>Оплата комиссии</strong>
+                  <small>напрямую банку</small>
                 </li>
               </ul>
             </div>
 
-            <DealCalculator />
-          </div>
-
-          <div className="shell hero-disclaimer">
-            Предварительная оценка не является решением банка. Итоговые условия
-            определяются после проверки документов.
+            <div className="hero-form-wrap reveal reveal-delay-1" id="hero-form">
+              <LeadForm
+                context="hero"
+                title="Оставьте номер — обсудим вашу задачу"
+                description="Уточним условия закупки и расскажем, какие варианты можно рассмотреть."
+                buttonLabel="Получить расчёт"
+              />
+            </div>
           </div>
         </section>
 
-        <section className="section control-section" id="control">
-          <div className="shell section-intro section-intro-split">
-            <div>
-              <p className="section-label">Пульт сделки</p>
-              <h2>Одна заявка вместо переписки с банками</h2>
+        <section className="section benefits-section" id="benefits">
+          <div className="shell">
+            <SectionMarker index="01" />
+            <div className="section-heading reveal">
+              <p className="section-kicker">Почему обращаются к нам</p>
+              <h2>Берём оформление гарантии на себя</h2>
+              <p>
+                Подбираем банк, проверяем требования закупки и сопровождаем документы
+                до выпуска.
+              </p>
             </div>
-            <p className="section-lead">
-              Параметры, документы, предложения и статус заявки собраны в одном
-              процессе. Вы знаете, что уже сделано и что будет дальше.
-            </p>
-          </div>
 
-          <div className="shell control-layout">
-            <div className="control-points">
-              {controlPoints.map((point, index) => (
-                <article className="control-point" key={point.title}>
-                  <span className="point-index">0{index + 1}</span>
-                  <div>
-                    <h3>{point.title}</h3>
-                    <p>{point.text}</p>
-                  </div>
+            <div className="primary-benefits">
+              {primaryBenefits.map((benefit, index) => (
+                <article className={`primary-benefit reveal reveal-delay-${index}`} key={benefit.title}>
+                  <span>{benefit.index}</span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
                 </article>
               ))}
             </div>
 
-            <div className="control-board" aria-label="Пример сопровождения заявки">
-              <div className="board-topbar">
-                <span className="board-title">Пример сопровождения</span>
-                <span className="board-live"><i aria-hidden="true" /> Активный этап</span>
-              </div>
-
-              <div className="board-main">
-                <aside className="deal-summary">
-                  <span className="summary-label">Заявка</span>
-                  <strong>Гарантия по 44-ФЗ</strong>
-                  <dl>
-                    <div>
-                      <dt>ИНН</dt>
-                      <dd>Проверен</dd>
-                    </div>
-                    <div>
-                      <dt>Закупка</dt>
-                      <dd>Добавлена</dd>
-                    </div>
-                    <div>
-                      <dt>Форма</dt>
-                      <dd>На проверке</dd>
-                    </div>
-                  </dl>
-                </aside>
-
-                <div className="deal-workspace">
-                  <div className="status-route" aria-label="Этапы сопровождения">
-                    <div className="route-item is-done">
-                      <span>1</span>
-                      <small>Проверка</small>
-                    </div>
-                    <div className="route-item is-current">
-                      <span>2</span>
-                      <small>Варианты</small>
-                    </div>
-                    <div className="route-item">
-                      <span>3</span>
-                      <small>Документы</small>
-                    </div>
-                    <div className="route-item">
-                      <span>4</span>
-                      <small>Выпуск</small>
-                    </div>
-                  </div>
-
-                  <div className="criteria-card">
-                    <div className="criteria-head">
-                      <span>Что сравниваем</span>
-                      <small>В одном формате</small>
-                    </div>
-                    {[
-                      ["Стоимость", "Сопоставим"],
-                      ["Требования", "Проверим"],
-                      ["Форма заказчика", "Передадим банку"],
-                      ["Состав документов", "Уточним"],
-                    ].map(([label, status]) => (
-                      <div className="criteria-row" key={label}>
-                        <span>{label}</span>
-                        <strong>{status}</strong>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="board-footer">
-                <span>Один контакт на всех этапах</span>
-                <strong>От проверки до выпуска</strong>
-              </div>
-            </div>
+            <ul className="secondary-benefits reveal" aria-label="Дополнительные условия">
+              {secondaryBenefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
         <section className="section guarantees-section" id="guarantees">
-          <div className="shell section-intro">
-            <p className="section-label">Подбор по задаче</p>
-            <h2>Гарантия под задачу, а не шаблон</h2>
-            <p className="section-lead">
-              Проверим требования закупки или договора и определим нужные параметры до
-              обращения в банк.
-            </p>
-          </div>
-
-          <div className="shell guarantee-grid">
-            {guaranteeTypes.map((item) => (
-              <article className="guarantee-card" key={item.title}>
-                <div className="guarantee-card-top">
-                  <span className="guarantee-number">{item.number}</span>
-                  <span className="guarantee-tag">{item.tag}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-
-            <div className="guarantee-cta">
+          <div className="shell">
+            <SectionMarker index="02" />
+            <div className="section-heading section-heading-split reveal">
               <div>
-                <span>Не знаете, какой вид нужен?</span>
-                <strong>Определим по закупке или договору.</strong>
+                <p className="section-kicker">Виды гарантий</p>
+                <h2>Какие банковские гарантии оформляем</h2>
               </div>
-              <a className="text-link" href="#apply">
-                Обсудить задачу <span aria-hidden="true">→</span>
-              </a>
+              <p>Для государственных, корпоративных и коммерческих закупок.</p>
+            </div>
+
+            <div className="guarantee-list">
+              {guaranteeTypes.map((item, index) => (
+                <article className={`guarantee-item reveal reveal-delay-${index % 3}`} key={item.title}>
+                  <span>{item.number}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <a href="#apply" aria-label={`Уточнить условия: ${item.title}`}>
+                    Уточнить <i aria-hidden="true">→</i>
+                  </a>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="section process-section" id="process">
-          <div className="shell section-intro section-intro-split">
-            <div>
-              <p className="section-label">Порядок работы</p>
-              <h2>Четыре шага к выпуску гарантии</h2>
+          <div className="shell process-layout">
+            <div className="process-intro reveal">
+              <SectionMarker index="03" />
+              <p className="section-kicker">Как оформляем</p>
+              <h2>От первого обращения до готовой гарантии</h2>
+              <p>
+                Начинаем с короткой консультации. Дальше ведём заявку по понятному
+                маршруту и заранее сообщаем, что потребуется.
+              </p>
+              <a className="button button-secondary" href="#apply">
+                Начать оформление
+              </a>
             </div>
-            <p className="section-lead">
-              Для старта достаточно ИНН и параметров сделки. Полный пакет собираем
-              после предварительной проверки.
-            </p>
-          </div>
 
-          <ol className="shell process-grid">
-            {processSteps.map((step, index) => (
-              <li className="process-card" key={step.title}>
-                <span className="process-number">{index + 1}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+            <ol className="process-route" aria-label="Этапы оформления">
+              {processSteps.map((step, index) => (
+                <li className={`reveal reveal-delay-${index % 3}`} key={step.title}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        <section className="section cases-section" id="after-refusal">
-          <div className="shell cases-layout">
-            <div className="cases-copy">
-              <p className="section-label">Помощь после отказа</p>
-              <h2>Поможем, даже если банк уже отказал</h2>
-              <p className="section-lead">
-                Выясним причину отказа и скажем, какие варианты действительно можно
-                рассматривать. Не будем подавать заявку наугад.
+        <section className="section laws-section">
+          <div className="shell">
+            <SectionMarker index="04" dark />
+            <div className="section-heading section-heading-dark reveal">
+              <p className="section-kicker">Законодательство и закупки</p>
+              <h2>Подбираем решение под требования закупки</h2>
+              <p>
+                Проверяем основание, документацию и условия заказчика до подачи заявки
+                в банк.
               </p>
-              <a className="button button-primary" href="#apply">
-                Проверить мою заявку <span aria-hidden="true">→</span>
-              </a>
-              <small>Без обязательств. Итоговое решение принимает банк.</small>
             </div>
 
-            <div className="diagnostic-panel">
-              <div className="diagnostic-head">
-                <div>
-                  <span>Предварительная проверка</span>
-                  <strong>Что разберём до повторной подачи</strong>
-                </div>
-                <span className="diagnostic-badge">6 пунктов</span>
-              </div>
+            <div className="law-list">
+              <article className="reveal">
+                <strong>44‑ФЗ</strong>
+                <p>Государственные и муниципальные закупки.</p>
+              </article>
+              <article className="reveal reveal-delay-1">
+                <strong>223‑ФЗ</strong>
+                <p>Закупки компаний с государственным участием.</p>
+              </article>
+              <article className="reveal reveal-delay-2">
+                <strong>615‑ПП</strong>
+                <p>Закупки для капитального ремонта.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section refusal-section" id="refusal">
+          <div className="shell refusal-layout">
+            <div className="refusal-copy reveal">
+              <SectionMarker index="05" />
+              <p className="section-kicker">Если банк уже отказал</p>
+              <h2>Проверим заявку и предложим следующий шаг</h2>
+              <p>
+                Отказ одного банка не всегда означает, что гарантию нельзя оформить.
+                Разберём возможную причину и определим, что можно сделать дальше.
+              </p>
+              <a className="button button-primary" href="#apply">
+                Разобрать причину отказа
+              </a>
+            </div>
+
+            <div className="refusal-checklist reveal reveal-delay-1">
+              <p className="panel-label">Что проверим</p>
               <ul>
-                {complexCases.map((item, index) => (
+                {refusalChecks.map((item, index) => (
                   <li key={item}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
-                    <strong>{item}</strong>
-                    <small>Проверим</small>
+                    <p>{item}</p>
                   </li>
                 ))}
               </ul>
@@ -379,116 +377,92 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section payment-section" id="payment">
+        <section className="section payment-section">
           <div className="shell payment-layout">
-            <div className="payment-copy">
-              <p className="section-label section-label-light">Безопасная оплата</p>
-              <h2>Платите банку, не посреднику</h2>
+            <div className="payment-copy reveal">
+              <SectionMarker index="06" dark />
+              <p className="section-kicker">Понятный порядок оплаты</p>
+              <h2>Комиссия оплачивается напрямую банку</h2>
               <p>
-                Вы заранее видите стоимость и реквизиты. После одобрения оплачиваете
-                комиссию напрямую банку — без перевода посреднику.
+                Сначала согласовываете условия. Затем банк выставляет счёт и после
+                оплаты выпускает гарантию.
               </p>
             </div>
 
-            <div className="payment-flow" aria-label="Порядок оплаты и выпуска">
-              <div className="payment-node">
+            <ol className="payment-route" aria-label="Порядок оплаты">
+              <li className="reveal">
                 <span>01</span>
-                <strong>Вы выбираете условия</strong>
-                <small>Стоимость известна до оплаты</small>
-              </div>
-              <i aria-hidden="true">→</i>
-              <div className="payment-node">
+                <div>
+                  <strong>Согласовываем условия</strong>
+                  <small>Стоимость известна до оплаты</small>
+                </div>
+              </li>
+              <li className="reveal reveal-delay-1">
                 <span>02</span>
-                <strong>Банк выставляет счёт</strong>
-                <small>Оплата по реквизитам банка</small>
-              </div>
-              <i aria-hidden="true">→</i>
-              <div className="payment-node">
+                <div>
+                  <strong>Получаете счёт банка</strong>
+                  <small>Оплата по реквизитам банка</small>
+                </div>
+              </li>
+              <li className="reveal reveal-delay-2">
                 <span>03</span>
-                <strong>Банк выпускает гарантию</strong>
-                <small>Получаете готовый документ</small>
-              </div>
-            </div>
+                <div>
+                  <strong>Банк выпускает гарантию</strong>
+                  <small>Получаете готовый документ</small>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
 
         <section className="section documents-section" id="documents">
           <div className="shell documents-layout">
-            <div className="section-intro">
-              <p className="section-label">Быстрый старт</p>
-              <h2>Для начала достаточно трёх вещей</h2>
-              <p className="section-lead">
-                Передайте основную информацию. Остальной список уточним под требования
-                выбранного банка и вашей сделки.
-              </p>
-            </div>
-
-            <div className="starter-list">
-              <div>
-                <span>01</span>
-                <strong>ИНН компании или ИП</strong>
-                <p>Для предварительной проверки.</p>
-              </div>
-              <div>
-                <span>02</span>
-                <strong>Закупка или договор</strong>
-                <p>Номер закупки или проект документа.</p>
-              </div>
-              <div>
-                <span>03</span>
-                <strong>Сумма и срок</strong>
-                <p>Параметры будущей гарантии.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="shell documents-more">
-            <details>
-              <summary>
-                Какие документы могут понадобиться <span aria-hidden="true">+</span>
-              </summary>
-              <div className="document-columns">
-                <ul>
-                  <li>реквизиты компании или ИП;</li>
-                  <li>ИНН и регистрационные данные;</li>
-                  <li>паспорт руководителя или ИП;</li>
-                  <li>бухгалтерская отчётность.</li>
-                </ul>
-                <ul>
-                  <li>номер закупки;</li>
-                  <li>проект контракта или договора;</li>
-                  <li>протокол победителя, если он сформирован;</li>
-                  <li>форма гарантии от заказчика, если она есть.</li>
-                </ul>
-              </div>
+            <div className="documents-copy reveal">
+              <SectionMarker index="07" />
+              <p className="section-kicker">Документы</p>
+              <h2>Что потребуется для оформления</h2>
               <p>
-                Точный состав зависит от заявителя, банка, суммы и условий сделки.
+                Точный перечень зависит от банка и параметров гарантии. После
+                консультации скажем, что понадобится в вашем случае.
               </p>
-            </details>
+              <div className="documents-note">
+                <span aria-hidden="true" />
+                <strong>Для первой консультации документы не нужны</strong>
+                <small>Достаточно имени и телефона.</small>
+              </div>
+            </div>
+
+            <ol className="documents-list">
+              {documents.map((document, index) => (
+                <li className={`reveal reveal-delay-${index % 3}`} key={document}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{document}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         <section className="section faq-section" id="faq">
           <div className="shell faq-layout">
-            <div className="faq-heading">
-              <p className="section-label">До оформления</p>
-              <h2>Коротко о главном</h2>
-              <p className="section-lead">
-                Если вашей ситуации нет в списке, передайте ИНН и вопрос в форме.
-              </p>
+            <div className="faq-intro reveal">
+              <SectionMarker index="08" />
+              <p className="section-kicker">Коротко о главном</p>
+              <h2>Частые вопросы</h2>
+              <p>Если вашего вопроса нет в списке, позвоните или оставьте номер.</p>
               <a className="text-link" href="#apply">
                 Задать свой вопрос <span aria-hidden="true">→</span>
               </a>
             </div>
 
             <div className="faq-list">
-              {faqs.map((item, index) => (
-                <details key={item.question} open={index === 0}>
+              {faqs.map((faq, index) => (
+                <details className="reveal" key={faq.question} open={index === 0 ? true : undefined}>
                   <summary>
-                    <span>{item.question}</span>
+                    <span>{faq.question}</span>
                     <i aria-hidden="true">+</i>
                   </summary>
-                  <p>{item.answer}</p>
+                  <p>{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -496,39 +470,79 @@ export default function Home() {
         </section>
 
         <section className="section final-section" id="apply">
+          <div className="final-route" aria-hidden="true">
+            <span />
+            <i />
+          </div>
           <div className="shell final-layout">
-            <div className="final-copy">
-              <p className="section-label section-label-light">Предварительный расчёт</p>
-              <h2>Получите решение до подачи документов</h2>
+            <div className="final-copy reveal">
+              <SectionMarker index="09" dark />
+              <p className="section-kicker">Консультация</p>
+              <h2>Получите расчёт банковской гарантии</h2>
               <p>
-                Оставьте телефон и ИНН. Номер закупки укажите, если он уже известен.
+                Оставьте имя и телефон. Уточним задачу, объясним порядок оформления и
+                расскажем, какие варианты можно рассмотреть.
               </p>
-              <ul>
-                <li>Проверим исходные данные</li>
-                <li>Объясним возможный маршрут</li>
-                <li>Скажем, что потребуется дальше</li>
-              </ul>
+              <a className="final-phone" href="tel:+79378407170">
+                +7 937 840-71-70
+              </a>
+              <small>Для консультации по вашей закупке</small>
             </div>
 
-            <LeadForm />
+            <div className="final-form-wrap reveal reveal-delay-1">
+              <LeadForm
+                context="final"
+                title="Оставить заявку"
+                description="Перезвоним и уточним параметры вашей задачи."
+                buttonLabel="Получить консультацию"
+              />
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="shell footer-inner">
-          <a className="brand brand-footer" href="#top" aria-label="ТЕНДЕРИО — наверх">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+        <div className="shell footer-main">
+          <a className="brand brand-footer" href="#top" aria-label="ГАРАНТ СИТИ — наверх">
+            <span className="brand-symbol" aria-hidden="true">
+              <i />
+              <b />
             </span>
-            <span>ТЕНДЕРИО</span>
+            <span className="brand-copy">
+              <strong>ГАРАНТ СИТИ</strong>
+              <small>Банковские гарантии</small>
+            </span>
           </a>
-          <p>Банковские гарантии для бизнеса</p>
-          <p>Информация на сайте не является публичной офертой.</p>
+
+          <nav className="footer-nav" aria-label="Навигация в подвале">
+            <a href="#guarantees">Виды гарантий</a>
+            <a href="#process">Как оформить</a>
+            <a href="#documents">Документы</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+
+          <div className="footer-contact">
+            <a href="tel:+79378407170">+7 937 840-71-70</a>
+            <span>Дистанционно по всей России</span>
+          </div>
+        </div>
+
+        <div className="shell footer-bottom">
+          <p>Компания не является банком. Банковские гарантии выдаются кредитными организациями.</p>
+          <details id="privacy">
+            <summary>Обработка персональных данных</summary>
+            <p id="privacy-note">
+              Имя и телефон используются только для ответа на обращение и не передаются
+              третьим лицам без законных оснований.
+            </p>
+          </details>
         </div>
       </footer>
+
+      <div className="mobile-action-bar" aria-label="Быстрые действия">
+        <a href="tel:+79378407170">Позвонить</a>
+        <a href="#hero-form">Получить расчёт</a>
+      </div>
     </>
   );
 }
