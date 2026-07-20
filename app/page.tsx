@@ -40,11 +40,6 @@ const guaranteeTypes = [
     title: "На гарантийные обязательства",
     text: "Обеспечение обязательств на гарантийный период.",
   },
-  {
-    number: "05",
-    title: "Для коммерческого контракта",
-    text: "Гарантия по требованиям договора и форме заказчика.",
-  },
 ];
 
 const processSteps = [
@@ -174,24 +169,6 @@ export default function Home() {
                   Позвонить
                 </a>
               </div>
-
-              <ul className="hero-facts" aria-label="Ключевые условия">
-                <li>
-                  <span>01</span>
-                  <strong>Предварительный расчёт</strong>
-                  <small>в день обращения</small>
-                </li>
-                <li>
-                  <span>02</span>
-                  <strong>Подача заявки</strong>
-                  <small>в подходящие банки</small>
-                </li>
-                <li>
-                  <span>03</span>
-                  <strong>Оплата комиссии</strong>
-                  <small>напрямую банку</small>
-                </li>
-              </ul>
             </div>
 
             <div className="hero-form-wrap reveal reveal-delay-1" id="hero-form">
@@ -229,11 +206,8 @@ export default function Home() {
 
         <section className="section guarantees-section" id="guarantees">
           <div className="shell">
-            <div className="section-heading section-heading-split reveal">
-              <div>
-                <h2>Какие банковские гарантии оформляем</h2>
-              </div>
-              <p>Для государственных, корпоративных и коммерческих закупок.</p>
+            <div className="section-heading reveal">
+              <h2>Какие банковские гарантии оформляем</h2>
             </div>
 
             <div className="guarantee-list">
