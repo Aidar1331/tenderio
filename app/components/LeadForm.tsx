@@ -45,7 +45,6 @@ export default function LeadForm({ context, title, description, buttonLabel }: L
   return (
     <form className={`lead-form lead-form-${context}`} onSubmit={handleSubmit}>
       <div className="lead-form-heading">
-        <span className="form-index">Заявка / 01</span>
         <h2>{title}</h2>
         <p>{description}</p>
       </div>

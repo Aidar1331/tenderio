@@ -329,8 +329,7 @@ p {
 }
 
 .eyebrow,
-.panel-label,
-.form-index {
+.panel-label {
   margin-bottom: 22px;
   color: var(--blue);
   font-size: 0.875rem;
@@ -370,12 +369,6 @@ p {
 
 .lead-form-heading {
   margin-bottom: 26px;
-}
-
-.lead-form-heading .form-index {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--blue-strong);
 }
 
 .lead-form-heading h2 {
@@ -1723,8 +1716,7 @@ p {
   }
 
   .eyebrow,
-  .panel-label,
-  .form-index {
+  .panel-label {
     margin-bottom: 17px;
     font-size: 0.8125rem;
     letter-spacing: 0.075em;
