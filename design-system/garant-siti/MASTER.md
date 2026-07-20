@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** Garant Siti
+**Project:** Tenderio
 **Generated:** 2026-07-21 00:27:34
 **Category:** B2B Service
 **Design Dials:** Variance 4/10 (Balanced / Modern) | Motion 3/10 (Subtle) | Density 3/10 (Spacious)

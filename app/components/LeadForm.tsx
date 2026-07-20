@@ -43,7 +43,7 @@ export default function LeadForm({ context, title, description, buttonLabel }: L
   }
 
   return (
-    <form className={`lead-form lead-form-${context}`} onSubmit={handleSubmit} noValidate>
+    <form className={`lead-form lead-form-${context}`} onSubmit={handleSubmit}>
       <div className="lead-form-heading">
         <span className="form-index">Заявка / 01</span>
         <h2>{title}</h2>
@@ -62,6 +62,7 @@ export default function LeadForm({ context, title, description, buttonLabel }: L
             value={name}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? `${nameId}-error` : undefined}
+            required
             onChange={(event) => {
               setName(event.target.value);
               setPrepared(false);
@@ -87,6 +88,7 @@ export default function LeadForm({ context, title, description, buttonLabel }: L
             value={phone}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
+            required
             onChange={(event) => {
               setPhone(event.target.value);
               setPrepared(false);

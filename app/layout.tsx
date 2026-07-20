@@ -7,11 +7,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
   const baseUrl = new URL(`${protocol}://${host ?? "tenderio-hero-lab.ai-dar.chatgpt.site"}`);
-  const socialImage = new URL("/og-garant-siti.png", baseUrl).toString();
+  const socialImage = new URL("/og-tenderio.png", baseUrl).toString();
 
   return {
     metadataBase: baseUrl,
-    title: "Банковские гарантии для тендеров и закупок | ГАРАНТ СИТИ",
+    title: "Банковские гарантии для тендеров и закупок | ТЕНДЕРИО",
     description:
       "Подбор банка и сопровождение банковской гарантии по 44-ФЗ, 223-ФЗ и 615-ПП до выдачи.",
     alternates: { canonical: "/" },
@@ -20,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description:
         "Подберём банк, проверим требования закупки и сопроводим оформление гарантии до выдачи.",
       url: "/",
-      siteName: "ГАРАНТ СИТИ",
+      siteName: "ТЕНДЕРИО",
       images: [
         {
           url: socialImage,
           width: 1731,
           height: 909,
-          alt: "ГАРАНТ СИТИ — банковские гарантии для тендеров и закупок",
+          alt: "ТЕНДЕРИО — банковские гарантии для тендеров и закупок",
         },
       ],
       locale: "ru_RU",

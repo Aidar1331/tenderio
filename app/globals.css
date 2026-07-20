@@ -169,61 +169,7 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
   width: fit-content;
-}
-
-.brand-symbol {
-  position: relative;
-  display: block;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 50%;
-}
-
-.brand-symbol::before,
-.brand-symbol::after {
-  position: absolute;
-  content: "";
-}
-
-.brand-symbol::before {
-  top: 18px;
-  left: 7px;
-  width: 22px;
-  height: 1px;
-  background: var(--blue);
-}
-
-.brand-symbol::after {
-  top: 15px;
-  left: 16px;
-  width: 7px;
-  height: 7px;
-  background: var(--blue);
-  border-radius: 50%;
-}
-
-.brand-symbol i,
-.brand-symbol b {
-  position: absolute;
-  display: block;
-  width: 5px;
-  height: 5px;
-  background: var(--white);
-  border-radius: 50%;
-}
-
-.brand-symbol i {
-  top: 16px;
-  left: 6px;
-}
-
-.brand-symbol b {
-  top: 16px;
-  right: 6px;
 }
 
 .brand-copy {
@@ -369,49 +315,6 @@ p {
   content: "";
 }
 
-.hero-route {
-  position: absolute;
-  top: 0;
-  right: max(24px, calc((100vw - var(--shell)) / 2));
-  bottom: 0;
-  width: 1px;
-  background: rgba(113, 152, 255, 0.22);
-}
-
-.hero-route span,
-.hero-route i,
-.hero-route b,
-.final-route span,
-.final-route i {
-  position: absolute;
-  left: 50%;
-  display: block;
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-
-.hero-route span {
-  top: 22%;
-  width: 9px;
-  height: 9px;
-  background: var(--blue);
-}
-
-.hero-route i {
-  top: 54%;
-  width: 5px;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.hero-route b {
-  bottom: 12%;
-  width: 9px;
-  height: 9px;
-  background: var(--navy);
-  border: 2px solid var(--blue);
-}
-
 .hero-layout {
   display: grid;
   min-height: 820px;
@@ -502,15 +405,6 @@ p {
 
 .hero-form-wrap {
   position: relative;
-}
-
-.hero-form-wrap::before {
-  position: absolute;
-  inset: 18px -18px -18px 18px;
-  z-index: -1;
-  border: 1px solid rgba(113, 152, 255, 0.32);
-  border-radius: var(--radius-lg);
-  content: "";
 }
 
 .lead-form {
@@ -653,13 +547,13 @@ p {
 }
 
 .section-marker {
-  display: grid;
-  width: 100%;
-  grid-template-columns: auto 1fr 8px;
+  display: inline-flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
+  padding: 7px 11px;
   color: var(--ink-muted);
+  background: var(--canvas);
+  border-radius: 999px;
 }
 
 .section-marker span {
@@ -668,30 +562,9 @@ p {
   letter-spacing: 0.085em;
 }
 
-.section-marker i {
-  display: block;
-  height: 1px;
-  background: var(--line);
-}
-
-.section-marker b {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: var(--blue-strong);
-  border-radius: 50%;
-}
-
 .section-marker-dark {
   color: #8fa2b7;
-}
-
-.section-marker-dark i {
-  background: var(--navy-line);
-}
-
-.section-marker-dark b {
-  background: var(--blue);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .section-heading {
@@ -1316,29 +1189,6 @@ p {
   overflow: hidden;
 }
 
-.final-route {
-  position: absolute;
-  top: 0;
-  right: 8vw;
-  bottom: 0;
-  width: 1px;
-  background: rgba(113, 152, 255, 0.22);
-}
-
-.final-route span {
-  top: 18%;
-  width: 8px;
-  height: 8px;
-  background: var(--blue);
-}
-
-.final-route i {
-  bottom: 13%;
-  width: 6px;
-  height: 6px;
-  background: var(--white);
-}
-
 .final-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(420px, 0.72fr);
@@ -1651,31 +1501,6 @@ p {
     gap: 14px;
   }
 
-  .brand {
-    gap: 10px;
-  }
-
-  .brand-symbol {
-    width: 32px;
-    height: 32px;
-  }
-
-  .brand-symbol::before {
-    top: 15px;
-    left: 6px;
-    width: 18px;
-  }
-
-  .brand-symbol::after {
-    top: 12px;
-    left: 13px;
-  }
-
-  .brand-symbol i,
-  .brand-symbol b {
-    top: 13px;
-  }
-
   .brand-copy strong {
     font-size: 0.875rem;
   }
@@ -1692,10 +1517,6 @@ p {
     min-height: 44px;
     align-items: center;
     font-size: 0.875rem;
-  }
-
-  .hero-route {
-    right: 20px;
   }
 
   .hero-layout {
@@ -1769,10 +1590,6 @@ p {
     position: static;
     padding: 0;
     background: transparent;
-  }
-
-  .hero-form-wrap::before {
-    inset: 12px -10px -12px 10px;
   }
 
   .lead-form {
@@ -1966,10 +1783,6 @@ p {
   .faq-list details > p {
     margin-right: 0;
     font-size: 0.9rem;
-  }
-
-  .final-route {
-    right: 20px;
   }
 
   .final-phone {

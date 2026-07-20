@@ -129,9 +129,7 @@ const faqs = [
 function SectionMarker({ index, dark = false }: { index: string; dark?: boolean }) {
   return (
     <div className={`section-marker${dark ? " section-marker-dark" : ""}`} aria-hidden="true">
-      <span>ГС / {index}</span>
-      <i />
-      <b />
+      <span>Раздел / {index}</span>
     </div>
   );
 }
@@ -146,13 +144,9 @@ export default function Home() {
 
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="ГАРАНТ СИТИ — на главную">
-            <span className="brand-symbol" aria-hidden="true">
-              <i />
-              <b />
-            </span>
+          <a className="brand" href="#top" aria-label="ТЕНДЕРИО — на главную">
             <span className="brand-copy">
-              <strong>ГАРАНТ СИТИ</strong>
+              <strong>ТЕНДЕРИО</strong>
               <small>Банковские гарантии</small>
             </span>
           </a>
@@ -166,8 +160,8 @@ export default function Home() {
           </nav>
 
           <div className="header-actions">
-            <a className="header-phone" href="tel:+79378407170">
-              +7 937 840-71-70
+            <a className="header-phone" href="tel:+79046786429">
+              8 904 678-64-29
             </a>
             <a className="button button-header" href="#hero-form">
               Получить расчёт
@@ -178,12 +172,6 @@ export default function Home() {
 
       <main id="main">
         <section className="hero" id="top">
-          <div className="hero-route" aria-hidden="true">
-            <span />
-            <i />
-            <b />
-          </div>
-
           <div className="shell hero-layout">
             <div className="hero-copy reveal">
               <p className="eyebrow">Банковские гарантии · 44‑ФЗ · 223‑ФЗ · 615‑ПП</p>
@@ -197,7 +185,7 @@ export default function Home() {
                 <a className="button button-primary" href="#hero-form">
                   Получить расчёт <span aria-hidden="true">→</span>
                 </a>
-                <a className="button button-secondary-dark" href="tel:+79378407170">
+                <a className="button button-secondary-dark" href="tel:+79046786429">
                   Позвонить
                 </a>
               </div>
@@ -224,7 +212,7 @@ export default function Home() {
             <div className="hero-form-wrap reveal reveal-delay-1" id="hero-form">
               <LeadForm
                 context="hero"
-                title="Оставьте номер — обсудим вашу задачу"
+                title="Оставьте имя и телефон — обсудим задачу"
                 description="Уточним условия закупки и расскажем, какие варианты можно рассмотреть."
                 buttonLabel="Получить расчёт"
               />
@@ -470,10 +458,6 @@ export default function Home() {
         </section>
 
         <section className="section final-section" id="apply">
-          <div className="final-route" aria-hidden="true">
-            <span />
-            <i />
-          </div>
           <div className="shell final-layout">
             <div className="final-copy reveal">
               <SectionMarker index="09" dark />
@@ -483,8 +467,8 @@ export default function Home() {
                 Оставьте имя и телефон. Уточним задачу, объясним порядок оформления и
                 расскажем, какие варианты можно рассмотреть.
               </p>
-              <a className="final-phone" href="tel:+79378407170">
-                +7 937 840-71-70
+              <a className="final-phone" href="tel:+79046786429">
+                8 904 678-64-29
               </a>
               <small>Для консультации по вашей закупке</small>
             </div>
@@ -503,13 +487,9 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-main">
-          <a className="brand brand-footer" href="#top" aria-label="ГАРАНТ СИТИ — наверх">
-            <span className="brand-symbol" aria-hidden="true">
-              <i />
-              <b />
-            </span>
+          <a className="brand brand-footer" href="#top" aria-label="ТЕНДЕРИО — наверх">
             <span className="brand-copy">
-              <strong>ГАРАНТ СИТИ</strong>
+              <strong>ТЕНДЕРИО</strong>
               <small>Банковские гарантии</small>
             </span>
           </a>
@@ -522,7 +502,7 @@ export default function Home() {
           </nav>
 
           <div className="footer-contact">
-            <a href="tel:+79378407170">+7 937 840-71-70</a>
+            <a href="tel:+79046786429">8 904 678-64-29</a>
             <span>Дистанционно по всей России</span>
           </div>
         </div>
@@ -540,8 +520,8 @@ export default function Home() {
       </footer>
 
       <div className="mobile-action-bar" aria-label="Быстрые действия">
-        <a href="tel:+79378407170">Позвонить</a>
-        <a href="#hero-form">Получить расчёт</a>
+        <a href="tel:+79046786429">Позвонить</a>
+        <a href="#apply">Получить расчёт</a>
       </div>
     </>
   );
