@@ -149,7 +149,7 @@ export default function DealCalculator() {
           <span>Перед запуском к форме подключается CRM или почта компании.</span>
         </div>
       ) : (
-        <p className="calculator-note">Без обязательств. Данные защищены.</p>
+        <p className="calculator-note">Без обязательств. Это предварительный запрос.</p>
       )}
     </form>
   );
