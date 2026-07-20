@@ -19,13 +19,6 @@ const primaryBenefits = [
   },
 ];
 
-const secondaryBenefits = [
-  "Дистанционно по всей России",
-  "Без залога — когда это допускает банк",
-  "Без открытия счёта — если доступно по заявке",
-  "Помощь после отказа банка",
-];
-
 const guaranteeTypes = [
   {
     number: "01",
@@ -126,14 +119,6 @@ const faqs = [
   },
 ];
 
-function SectionMarker({ index, dark = false }: { index: string; dark?: boolean }) {
-  return (
-    <div className={`section-marker${dark ? " section-marker-dark" : ""}`} aria-hidden="true">
-      <span>Раздел / {index}</span>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -222,9 +207,7 @@ export default function Home() {
 
         <section className="section benefits-section" id="benefits">
           <div className="shell">
-            <SectionMarker index="01" />
             <div className="section-heading reveal">
-              <p className="section-kicker">Почему обращаются к нам</p>
               <h2>Берём оформление гарантии на себя</h2>
               <p>
                 Подбираем банк, проверяем требования закупки и сопровождаем документы
@@ -241,21 +224,13 @@ export default function Home() {
                 </article>
               ))}
             </div>
-
-            <ul className="secondary-benefits reveal" aria-label="Дополнительные условия">
-              {secondaryBenefits.map((benefit) => (
-                <li key={benefit}>{benefit}</li>
-              ))}
-            </ul>
           </div>
         </section>
 
         <section className="section guarantees-section" id="guarantees">
           <div className="shell">
-            <SectionMarker index="02" />
             <div className="section-heading section-heading-split reveal">
               <div>
-                <p className="section-kicker">Виды гарантий</p>
                 <h2>Какие банковские гарантии оформляем</h2>
               </div>
               <p>Для государственных, корпоративных и коммерческих закупок.</p>
@@ -270,7 +245,7 @@ export default function Home() {
                     <p>{item.text}</p>
                   </div>
                   <a href="#apply" aria-label={`Уточнить условия: ${item.title}`}>
-                    Уточнить <i aria-hidden="true">→</i>
+                    Уточнить условия <i aria-hidden="true">→</i>
                   </a>
                 </article>
               ))}
@@ -281,8 +256,6 @@ export default function Home() {
         <section className="section process-section" id="process">
           <div className="shell process-layout">
             <div className="process-intro reveal">
-              <SectionMarker index="03" />
-              <p className="section-kicker">Как оформляем</p>
               <h2>От первого обращения до готовой гарантии</h2>
               <p>
                 Начинаем с короткой консультации. Дальше ведём заявку по понятному
@@ -296,7 +269,7 @@ export default function Home() {
             <ol className="process-route" aria-label="Этапы оформления">
               {processSteps.map((step, index) => (
                 <li className={`reveal reveal-delay-${index % 3}`} key={step.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3>{step.title}</h3>
                     <p>{step.text}</p>
@@ -309,9 +282,7 @@ export default function Home() {
 
         <section className="section laws-section">
           <div className="shell">
-            <SectionMarker index="04" dark />
             <div className="section-heading section-heading-dark reveal">
-              <p className="section-kicker">Законодательство и закупки</p>
               <h2>Подбираем решение под требования закупки</h2>
               <p>
                 Проверяем основание, документацию и условия заказчика до подачи заявки
@@ -339,8 +310,6 @@ export default function Home() {
         <section className="section refusal-section" id="refusal">
           <div className="shell refusal-layout">
             <div className="refusal-copy reveal">
-              <SectionMarker index="05" />
-              <p className="section-kicker">Если банк уже отказал</p>
               <h2>Проверим заявку и предложим следующий шаг</h2>
               <p>
                 Отказ одного банка не всегда означает, что гарантию нельзя оформить.
@@ -368,8 +337,6 @@ export default function Home() {
         <section className="section payment-section">
           <div className="shell payment-layout">
             <div className="payment-copy reveal">
-              <SectionMarker index="06" dark />
-              <p className="section-kicker">Понятный порядок оплаты</p>
               <h2>Комиссия оплачивается напрямую банку</h2>
               <p>
                 Сначала согласовываете условия. Затем банк выставляет счёт и после
@@ -406,8 +373,6 @@ export default function Home() {
         <section className="section documents-section" id="documents">
           <div className="shell documents-layout">
             <div className="documents-copy reveal">
-              <SectionMarker index="07" />
-              <p className="section-kicker">Документы</p>
               <h2>Что потребуется для оформления</h2>
               <p>
                 Точный перечень зависит от банка и параметров гарантии. После
@@ -434,8 +399,6 @@ export default function Home() {
         <section className="section faq-section" id="faq">
           <div className="shell faq-layout">
             <div className="faq-intro reveal">
-              <SectionMarker index="08" />
-              <p className="section-kicker">Коротко о главном</p>
               <h2>Частые вопросы</h2>
               <p>Если вашего вопроса нет в списке, позвоните или оставьте номер.</p>
               <a className="text-link" href="#apply">
@@ -460,8 +423,6 @@ export default function Home() {
         <section className="section final-section" id="apply">
           <div className="shell final-layout">
             <div className="final-copy reveal">
-              <SectionMarker index="09" dark />
-              <p className="section-kicker">Консультация</p>
               <h2>Получите расчёт банковской гарантии</h2>
               <p>
                 Оставьте имя и телефон. Уточним задачу, объясним порядок оформления и
