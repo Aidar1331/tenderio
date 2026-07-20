@@ -1,435 +1,487 @@
-"use client";
+import DealCalculator from "./components/DealCalculator";
+import LeadForm from "./components/LeadForm";
 
-import { type CSSProperties, useMemo, useState } from "react";
-
-type ConceptId = "control" | "route" | "expert";
-type GuaranteeType = "Исполнение" | "Участие" | "Возврат аванса";
-
-const concepts: Array<{ id: ConceptId; index: string; title: string }> = [
-  { id: "control", index: "01", title: "Пульт сделки" },
-  { id: "route", index: "02", title: "Маршрут" },
-  { id: "expert", index: "03", title: "Эксперт" },
-];
-
-function formatMillions(value: number) {
-  return new Intl.NumberFormat("ru-RU").format(value);
-}
-
-function ConceptSwitcher({
-  active,
-  onChange,
-}: {
-  active: ConceptId;
-  onChange: (id: ConceptId) => void;
-}) {
-  return (
-    <div className="concept-switcher" aria-label="Выбор варианта первого экрана">
-      <div className="switcher-brand" aria-hidden="true">
-        <span>HERO</span>
-        <i>LAB</i>
-      </div>
-      <div className="switcher-options" role="group" aria-label="Три концепции">
-        {concepts.map((concept) => (
-          <button
-            type="button"
-            key={concept.id}
-            className={active === concept.id ? "is-active" : ""}
-            aria-pressed={active === concept.id}
-            onClick={() => onChange(concept.id)}
-          >
-            <span>{concept.index}</span>
-            <strong>{concept.title}</strong>
-          </button>
-        ))}
-      </div>
-      <span className="switcher-note">3 направления · HERO</span>
-    </div>
-  );
-}
-
-function BrandMark({ inverse = false }: { inverse?: boolean }) {
-  return (
-    <a className={`brand-mark${inverse ? " inverse" : ""}`} href="#top" aria-label="Тендерио, на главную">
-      <span className="brand-symbol" aria-hidden="true">
-        <i />
-        <i />
-      </span>
-      <strong>ТЕНДЕРИО</strong>
-    </a>
-  );
-}
-
-function ControlHero() {
-  const [amount, setAmount] = useState(25);
-  const [term, setTerm] = useState(12);
-  const [guaranteeType, setGuaranteeType] = useState<GuaranteeType>("Исполнение");
-  const [checked, setChecked] = useState(false);
-
-  return (
-    <section className="hero hero-control" aria-labelledby="control-title">
-      <div className="control-grid" aria-hidden="true" />
-      <header className="hero-header control-header">
-        <BrandMark inverse />
-        <nav aria-label="Основная навигация">
-          <a href="#scenario">Продукты</a>
-          <a href="#control-proof">Процесс</a>
-          <a href="#control-proof">О сервисе</a>
-        </nav>
-        <button type="button" className="header-action" onClick={() => setChecked(true)}>
-          Обсудить задачу <span aria-hidden="true">↗</span>
-        </button>
-      </header>
-
-      <div className="control-content">
-        <div className="control-copy hero-enter">
-          <p className="eyebrow mint-eyebrow">
-            <span aria-hidden="true" /> Банковские гарантии для бизнеса
-          </p>
-          <h1 id="control-title">
-            Условия гарантии —
-            <em>до отправки заявки.</em>
-          </h1>
-          <p className="lead">
-            Соберите параметры сделки в одном окне. Мы проверим сценарий,
-            обозначим риски и предложим понятный следующий шаг.
-          </p>
-          <div className="hero-actions">
-            <button type="button" className="primary-cta mint-cta" onClick={() => setChecked(true)}>
-              Проверить сценарий <span aria-hidden="true">→</span>
-            </button>
-            <a className="text-link light-link" href="#scenario">
-              Что потребуется <span aria-hidden="true">↘</span>
-            </a>
-          </div>
-          <div className="trust-row" id="control-proof">
-            <span>44-ФЗ</span>
-            <span>223-ФЗ</span>
-            <span>615-ПП</span>
-            <p>Финальное решение принимает банк</p>
-          </div>
-        </div>
-
-        <div className="deal-console hero-enter-delay" id="scenario">
-          <div className="console-topline">
-            <div>
-              <span>Сценарий сделки</span>
-              <strong>Предварительная проверка</strong>
-            </div>
-            <span className="live-chip"><i /> интерактивный пример</span>
-          </div>
-
-          <div className="console-section">
-            <div className="field-heading">
-              <label htmlFor="amount">Сумма гарантии</label>
-              <output htmlFor="amount">{formatMillions(amount)} млн ₽</output>
-            </div>
-            <input
-              id="amount"
-              className="range-input"
-              type="range"
-              min="1"
-              max="100"
-              value={amount}
-              onChange={(event) => {
-                setAmount(Number(event.target.value));
-                setChecked(false);
-              }}
-            />
-            <div className="range-scale" aria-hidden="true"><span>1 млн</span><span>100 млн</span></div>
-          </div>
-
-          <div className="console-pair">
-            <div className="compact-field">
-              <label htmlFor="term">Срок</label>
-              <select
-                id="term"
-                value={term}
-                onChange={(event) => {
-                  setTerm(Number(event.target.value));
-                  setChecked(false);
-                }}
-              >
-                <option value="6">6 месяцев</option>
-                <option value="12">12 месяцев</option>
-                <option value="24">24 месяца</option>
-                <option value="36">36 месяцев</option>
-              </select>
-            </div>
-            <div className="compact-field">
-              <span className="field-label">Закон</span>
-              <strong>44-ФЗ</strong>
-            </div>
-          </div>
-
-          <fieldset className="type-picker">
-            <legend>Тип гарантии</legend>
-            <div>
-              {(["Исполнение", "Участие", "Возврат аванса"] as GuaranteeType[]).map((item) => (
-                <button
-                  type="button"
-                  key={item}
-                  className={guaranteeType === item ? "is-selected" : ""}
-                  onClick={() => {
-                    setGuaranteeType(item);
-                    setChecked(false);
-                  }}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className={`console-result${checked ? " is-ready" : ""}`} aria-live="polite">
-            <div className="result-icon" aria-hidden="true">{checked ? "✓" : "→"}</div>
-            <div>
-              <span>{checked ? "Сценарий собран" : "Следующий шаг"}</span>
-              <strong>
-                {checked
-                  ? `${guaranteeType} · ${formatMillions(amount)} млн ₽ · ${term} мес.`
-                  : "Проверим компанию и параметры закупки"}
-              </strong>
-            </div>
-            <button type="button" onClick={() => setChecked(true)} aria-label="Собрать сценарий сделки">
-              {checked ? "Готово" : "Собрать"}
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const routeStages = [
+const guaranteeTypes = [
   {
-    short: "Готовлю заявку",
-    label: "Старт",
-    title: "Начните с подходящего обеспечения",
-    text: "Разберём требования закупки и подберём сценарий до подачи заявки.",
-    cta: "Разобрать закупку",
+    number: "01",
+    title: "На участие в закупке",
+    text: "Для обеспечения заявки и подтверждения намерения участвовать в процедуре.",
+    tag: "Участие",
   },
   {
-    short: "Контракт выигран",
-    label: "Контракт",
-    title: "Закрепите победу без потери темпа",
-    text: "Поможем пройти путь от решения заказчика до обеспечения исполнения.",
-    cta: "Собрать обеспечение",
+    number: "02",
+    title: "На исполнение контракта",
+    text: "Для победителя закупки перед подписанием государственного или коммерческого контракта.",
+    tag: "Исполнение",
   },
   {
-    short: "Исполняю контракт",
-    label: "Исполнение",
-    title: "Поддержите контракт финансированием",
-    text: "Проверим доступные решения для исполнения и возврата аванса.",
-    cta: "Обсудить финансирование",
+    number: "03",
+    title: "На возврат аванса",
+    text: "Если условия контракта предусматривают авансирование со стороны заказчика.",
+    tag: "Аванс",
+  },
+  {
+    number: "04",
+    title: "На гарантийные обязательства",
+    text: "Для обязательств поставщика после выполнения основной части контракта.",
+    tag: "Гарантийный срок",
+  },
+  {
+    number: "05",
+    title: "Для коммерческого договора",
+    text: "С учётом формы заказчика, условий договора и требований выбранного банка.",
+    tag: "Коммерция",
   },
 ];
 
-function RouteHero() {
-  const [stage, setStage] = useState(1);
-  const activeStage = routeStages[stage];
-  const routeStyle = { "--route-progress": `${24 + stage * 34}%` } as CSSProperties;
-
-  return (
-    <section className="hero hero-route" aria-labelledby="route-title">
-      <div className="route-orb orb-one" aria-hidden="true" />
-      <div className="route-orb orb-two" aria-hidden="true" />
-      <header className="hero-header route-header">
-        <BrandMark />
-        <p>Финансирование пути от заявки до исполнения</p>
-        <button type="button" className="route-menu" aria-label="Открыть меню"><i /><i /></button>
-      </header>
-
-      <div className="route-content">
-        <div className="route-top hero-enter">
-          <p className="eyebrow blue-eyebrow">Не просто выдать гарантию</p>
-          <h1 id="route-title">
-            Тендер — это старт.
-            <em>Контракт должен стать результатом.</em>
-          </h1>
-        </div>
-
-        <div className="journey" style={routeStyle}>
-          <div className="journey-line" aria-hidden="true"><i /></div>
-          {[
-            ["01", "Закупка"],
-            ["02", "Заявка"],
-            ["03", "Обеспечение"],
-            ["04", "Контракт"],
-          ].map(([number, label], index) => (
-            <div className={`journey-step${index <= stage + 1 ? " is-passed" : ""}`} key={number}>
-              <span>{number}</span>
-              <strong>{label}</strong>
-            </div>
-          ))}
-        </div>
-
-        <div className="route-bottom hero-enter-delay">
-          <div className="stage-picker">
-            <span>На каком вы этапе?</span>
-            <div role="group" aria-label="Этап закупки">
-              {routeStages.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.short}
-                  className={stage === index ? "is-selected" : ""}
-                  aria-pressed={stage === index}
-                  onClick={() => setStage(index)}
-                >
-                  <i aria-hidden="true">0{index + 1}</i>{item.short}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="stage-answer" aria-live="polite">
-            <p><span>{activeStage.label}</span> · 44-ФЗ / 223-ФЗ / 615-ПП</p>
-            <h2>{activeStage.title}</h2>
-            <div>
-              <p>{activeStage.text}</p>
-              <button type="button" className="primary-cta blue-cta">
-                {activeStage.cta} <span aria-hidden="true">↗</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const expertScenarios = [
+const stages = [
   {
-    tab: "Новая гарантия",
-    kicker: "Проверим до подачи",
-    title: "Начать с чистого сценария",
-    text: "Сверим параметры закупки, форму гарантии и базовые риски компании.",
-    checks: ["Требования заказчика", "Параметры обеспечения", "Логика подачи в банк"],
+    title: "Параметры сделки",
+    text: "Фиксируем вид гарантии, сумму, срок, закон и требования заказчика.",
   },
   {
-    tab: "Сжатые сроки",
-    kicker: "Сначала — критичный путь",
-    title: "Не терять время на лишние шаги",
-    text: "Отделим обязательное от второстепенного и обозначим реалистичный порядок действий.",
-    checks: ["Крайний срок выдачи", "Готовность документов", "Риски формы заказчика"],
+    title: "Предварительная проверка",
+    text: "Смотрим исходные данные и заранее отмечаем возможные ограничения.",
   },
   {
-    tab: "Уже был отказ",
-    kicker: "Разберём причину",
-    title: "Не отправлять ту же заявку вслепую",
-    text: "Проверим, что можно изменить, и честно скажем, если сценарий пока нерабочий.",
-    checks: ["Причина отказа", "Стоп-факторы компании", "Альтернативный маршрут"],
+    title: "Варианты банков",
+    text: "Сравниваем доступные условия в одном формате — без разрозненной переписки.",
+  },
+  {
+    title: "Согласование и выпуск",
+    text: "Помогаем с документами, проверяем проект и сопровождаем заявку до результата.",
   },
 ];
 
-function ExpertHero() {
-  const [scenario, setScenario] = useState(2);
-  const [noteOpen, setNoteOpen] = useState(false);
-  const activeScenario = expertScenarios[scenario];
-  const caseLabel = useMemo(() => `Кейс 0${scenario + 1}`, [scenario]);
+const difficultCases = [
+  "Уже был отказ банка",
+  "Компания работает недавно",
+  "Мало опыта по похожим контрактам",
+  "Заказчик требует свою форму",
+  "Есть финансовые или юридические ограничения",
+  "Срок подачи уже близко",
+];
 
-  return (
-    <section className="hero hero-expert" aria-labelledby="expert-title">
-      <div className="expert-grain" aria-hidden="true" />
-      <header className="hero-header expert-header">
-        <BrandMark />
-        <nav aria-label="Основная навигация">
-          <a href="#expert-case">Подход</a>
-          <a href="#expert-case">Сложные случаи</a>
-          <a href="#expert-case">Что проверяем</a>
-        </nav>
-        <button type="button" className="expert-contact" onClick={() => setNoteOpen(true)}>
-          Связаться <span aria-hidden="true">↗</span>
-        </button>
-      </header>
-
-      <div className="expert-content">
-        <div className="expert-copy hero-enter">
-          <p className="eyebrow coral-eyebrow">Персональный разбор заявки</p>
-          <h1 id="expert-title">
-            Сложная гарантия —
-            <em>не повод терять контракт.</em>
-          </h1>
-          <p className="lead">
-            Разберём требования закупки, заранее отметим риски и предложим
-            реалистичный путь к выдаче — в том числе после отказа.
-          </p>
-
-          <div className="scenario-tabs" role="group" aria-label="Ситуация клиента">
-            {expertScenarios.map((item, index) => (
-              <button
-                type="button"
-                key={item.tab}
-                className={scenario === index ? "is-selected" : ""}
-                aria-pressed={scenario === index}
-                onClick={() => {
-                  setScenario(index);
-                  setNoteOpen(false);
-                }}
-              >
-                {item.tab}
-              </button>
-            ))}
-          </div>
-
-          <div className="hero-actions expert-actions">
-            <button type="button" className="primary-cta coral-cta" onClick={() => setNoteOpen(true)}>
-              Отправить на разбор <span aria-hidden="true">→</span>
-            </button>
-            <span>Конфиденциально · без массовой рассылки</span>
-          </div>
-        </div>
-
-        <div className="expert-visual hero-enter-delay" id="expert-case">
-          <div className="expert-card">
-            <div className="expert-card-top">
-              <span>{caseLabel}</span>
-              <i>Разбор специалиста</i>
-            </div>
-            <div className="specialist-row">
-              <div className="abstract-avatar" aria-hidden="true"><i /><i /><span>TG</span></div>
-              <div>
-                <span>Проектная команда</span>
-                <strong>Экспертиза банковских гарантий</strong>
-              </div>
-            </div>
-            <div className="case-note" aria-live="polite">
-              <span>{activeScenario.kicker}</span>
-              <h2>{activeScenario.title}</h2>
-              <p>{activeScenario.text}</p>
-            </div>
-            <ul className="check-list">
-              {activeScenario.checks.map((check, index) => (
-                <li key={check}><span aria-hidden="true">0{index + 1}</span>{check}<i aria-hidden="true">✓</i></li>
-              ))}
-            </ul>
-            <div className={`expert-note${noteOpen ? " is-open" : ""}`} aria-live="polite">
-              <span aria-hidden="true">↳</span>
-              <p>
-                {noteOpen
-                  ? "Заявка на разбор подготовлена. В рабочем сайте здесь откроется короткая форма."
-                  : "Финальное решение всегда остаётся за банком — мы отвечаем за качество подготовки."}
-              </p>
-            </div>
-          </div>
-          <p className="margin-note"><span>01</span> Подача без лишних обещаний</p>
-          <p className="margin-note second-note"><span>02</span> Риски до отправки в банк</p>
-        </div>
-      </div>
-    </section>
-  );
-}
+const faq = [
+  {
+    question: "Сколько стоит банковская гарантия?",
+    answer:
+      "Комиссию рассчитывает банк индивидуально. На стоимость влияют сумма, срок, вид гарантии, условия контракта и показатели компании. Предварительную оценку можно получить до подачи полного комплекта документов.",
+  },
+  {
+    question: "Сколько занимает оформление?",
+    answer:
+      "Срок зависит от параметров сделки, готовности документов и регламента выбранного банка. После первичной проверки можно определить реалистичный маршрут именно для вашей заявки.",
+  },
+  {
+    question: "Нужно ли открывать расчётный счёт в банке?",
+    answer:
+      "Не всегда. Требования различаются, поэтому это условие проверяется до выбора предложения и подачи заявки.",
+  },
+  {
+    question: "Потребуются залог или поручительство?",
+    answer:
+      "Это определяет банк с учётом суммы, срока и состояния компании. Если обеспечение необходимо, это будет известно до согласования варианта.",
+  },
+  {
+    question: "Что делать, если один банк уже отказал?",
+    answer:
+      "Отказ одного банка не всегда закрывает задачу. Сначала важно понять причину: она может быть связана с документами, параметрами сделки или требованиями конкретного банка.",
+  },
+  {
+    question: "Можно ли согласовать форму заказчика?",
+    answer:
+      "Банк может рассматривать правки до выпуска. Возможность согласования зависит от текста формы и внутренних правил банка, поэтому документ лучше проверить заранее.",
+  },
+  {
+    question: "Кто принимает итоговое решение?",
+    answer:
+      "Решение о выдаче гарантии, составе документов и размере комиссии всегда принимает банк. Мы помогаем подготовить и провести заявку по понятному маршруту.",
+  },
+];
 
 export default function Home() {
-  const [active, setActive] = useState<ConceptId>("control");
-
   return (
-    <main id="top" className={`concept-page theme-${active}`}>
-      <ConceptSwitcher active={active} onChange={setActive} />
-      <div className="concept-stage" key={active}>
-        {active === "control" && <ControlHero />}
-        {active === "route" && <RouteHero />}
-        {active === "expert" && <ExpertHero />}
-      </div>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Перейти к содержанию
+      </a>
+
+      <header className="site-header">
+        <div className="shell header-inner">
+          <a className="brand" href="#top" aria-label="ТЕНДЕРИО — на главную">
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>ТЕНДЕРИО</span>
+          </a>
+
+          <nav className="main-nav" aria-label="Основная навигация">
+            <a href="#types">Виды гарантий</a>
+            <a href="#process">Как всё проходит</a>
+            <a href="#cases">Сложные случаи</a>
+            <a href="#faq">Вопросы</a>
+          </nav>
+
+          <a className="button button-small button-header" href="#request">
+            Получить расчёт
+          </a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" id="top">
+          <div className="hero-grid-pattern" aria-hidden="true" />
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="shell hero-layout">
+            <div className="hero-copy">
+              <p className="eyebrow eyebrow-on-dark">
+                44-ФЗ · 223-ФЗ · 615-ПП · коммерческие договоры
+              </p>
+              <h1>Банковская гарантия — все этапы под контролем</h1>
+              <p className="hero-lead">
+                Соберём параметры сделки, проверим требования и сопроводим оформление.
+                Один понятный процесс вместо переписки с разными банками.
+              </p>
+
+              <div className="hero-actions">
+                <a className="button button-primary" href="#request">
+                  Получить расчёт
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a className="button button-ghost" href="#process">
+                  Посмотреть процесс
+                </a>
+              </div>
+
+              <ul className="hero-points" aria-label="Ключевые особенности">
+                <li>
+                  <span className="check" aria-hidden="true">✓</span>
+                  Дистанционное оформление
+                </li>
+                <li>
+                  <span className="check" aria-hidden="true">✓</span>
+                  Проверка условий до выпуска
+                </li>
+                <li>
+                  <span className="check" aria-hidden="true">✓</span>
+                  Итоговое решение принимает банк
+                </li>
+              </ul>
+            </div>
+
+            <DealCalculator />
+          </div>
+        </section>
+
+        <section className="essentials" aria-label="Суть сервиса">
+          <div className="shell essentials-grid">
+            <p>Подбор по параметрам вашей сделки</p>
+            <p>Сопровождение до выпуска</p>
+            <p>Проверка проекта гарантии</p>
+            <p>Комиссия оплачивается по счёту банка</p>
+          </div>
+        </section>
+
+        <section className="section section-soft" id="capabilities">
+          <div className="shell">
+            <div className="section-heading split-heading">
+              <div>
+                <p className="eyebrow">Пульт сделки</p>
+                <h2>Всё по гарантии — в одном процессе</h2>
+              </div>
+              <p>
+                На каждом этапе видно, что уже проверено, какой шаг следующий и что
+                потребуется от вас.
+              </p>
+            </div>
+
+            <div className="control-board">
+              <div className="deal-state">
+                <div className="deal-state-head">
+                  <div>
+                    <span className="panel-kicker">Состояние заявки</span>
+                    <h3>Исполнение контракта</h3>
+                  </div>
+                  <span className="status-pill">
+                    <span aria-hidden="true" /> Проверка
+                  </span>
+                </div>
+
+                <div className="deal-progress" aria-label="Пример этапов заявки">
+                  <div className="progress-line" aria-hidden="true">
+                    <span />
+                  </div>
+                  <div className="progress-labels">
+                    <span className="is-done">Параметры</span>
+                    <span className="is-current">Проверка</span>
+                    <span>Варианты</span>
+                    <span>Выпуск</span>
+                  </div>
+                </div>
+
+                <dl className="deal-details">
+                  <div>
+                    <dt>Основание</dt>
+                    <dd>44-ФЗ</dd>
+                  </div>
+                  <div>
+                    <dt>Документация</dt>
+                    <dd className="detail-ready">Проверена</dd>
+                  </div>
+                  <div>
+                    <dt>Следующий шаг</dt>
+                    <dd>Сравнить условия</dd>
+                  </div>
+                </dl>
+                <p className="board-note">
+                  Параметры, документы и комментарии по заявке собраны в одном месте.
+                  Без повторной передачи одних и тех же данных.
+                </p>
+              </div>
+
+              <div className="stage-list">
+                {stages.map((stage, index) => (
+                  <article className="stage-card" key={stage.title}>
+                    <span className="stage-number">0{index + 1}</span>
+                    <div>
+                      <h3>{stage.title}</h3>
+                      <p>{stage.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="types">
+          <div className="shell">
+            <div className="section-heading">
+              <p className="eyebrow">Виды гарантий</p>
+              <h2>Гарантия под конкретную задачу</h2>
+              <p>
+                Параметры определяются документацией закупки или условиями договора —
+                до обращения в банк.
+              </p>
+            </div>
+
+            <div className="type-grid">
+              {guaranteeTypes.map((item, index) => (
+                <article
+                  className={`type-card${index === 0 ? " type-card-featured" : ""}`}
+                  key={item.title}
+                >
+                  <div className="card-topline">
+                    <span>{item.number}</span>
+                    <span className="card-tag">{item.tag}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <a href="#request" aria-label={`Рассчитать: ${item.title}`}>
+                    Рассчитать <span aria-hidden="true">→</span>
+                  </a>
+                </article>
+              ))}
+              <aside className="type-help">
+                <p className="panel-kicker">Не уверены в виде гарантии?</p>
+                <h3>Начните с номера закупки или проекта договора</h3>
+                <p>Проверим требования и поможем определить параметры для расчёта.</p>
+                <a className="text-link" href="#request">
+                  Передать задачу <span aria-hidden="true">→</span>
+                </a>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="section process-section" id="process">
+          <div className="shell">
+            <div className="section-heading section-heading-light">
+              <p className="eyebrow eyebrow-on-dark">Как всё проходит</p>
+              <h2>От параметров сделки до готовой гарантии</h2>
+              <p>
+                Четыре прозрачных шага. На каждом этапе понятно, что уже сделано и
+                что требуется от вас.
+              </p>
+            </div>
+
+            <ol className="process-list">
+              <li>
+                <span>01</span>
+                <h3>Передаёте исходные данные</h3>
+                <p>ИНН, сумма, срок и номер закупки или проект договора.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <h3>Получаете предварительную оценку</h3>
+                <p>Проверяем задачу, ограничения и состав документов.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <h3>Сравниваете варианты</h3>
+                <p>Стоимость, требования и важные условия — в одном формате.</p>
+              </li>
+              <li>
+                <span>04</span>
+                <h3>Согласовываем выпуск</h3>
+                <p>Передаём документы, проверяем проект и сопровождаем заявку.</p>
+              </li>
+            </ol>
+
+            <div className="process-footnote">
+              <span className="info-mark" aria-hidden="true">i</span>
+              Срок оформления зависит от параметров гарантии, полноты документов и
+              регламента банка. Реалистичный ориентир определяется после проверки.
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-soft" id="cases">
+          <div className="shell complex-layout">
+            <div className="complex-copy">
+              <p className="eyebrow">Нестандартная ситуация</p>
+              <h2>Не подаём заявку наугад</h2>
+              <p>
+                Сначала оцениваем ограничения, затем предлагаем возможный маршрут.
+                Если условия банков пока не подходят — говорим об этом прямо.
+              </p>
+              <a className="button button-dark" href="#request">
+                Разобрать ситуацию <span aria-hidden="true">→</span>
+              </a>
+              <small>Первичная оценка не обязывает подавать заявку.</small>
+            </div>
+
+            <div className="case-grid">
+              {difficultCases.map((item, index) => (
+                <article className="case-card" key={item}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{item}</h3>
+                  <p>Разберём факторы риска и определим, какие действия имеют смысл.</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section payment-section">
+          <div className="shell payment-layout">
+            <div className="payment-copy">
+              <p className="eyebrow">Понятная оплата</p>
+              <h2>Комиссия — по счёту выбранного банка</h2>
+              <p>
+                После согласования условий банк выставляет счёт. В нём указаны сумма,
+                реквизиты и назначение платежа. Саму банковскую гарантию выпускает банк.
+              </p>
+              <ul className="plain-checks">
+                <li><span aria-hidden="true">✓</span> Условия известны до оплаты</li>
+                <li><span aria-hidden="true">✓</span> Проект проверяется до выпуска</li>
+                <li><span aria-hidden="true">✓</span> Итоговые документы передаёт банк</li>
+              </ul>
+            </div>
+
+            <div className="payment-diagram" aria-label="Схема процесса оплаты и выпуска">
+              <div className="diagram-row">
+                <span className="diagram-node diagram-node-primary">Вы</span>
+                <span className="diagram-arrow">Оплата комиссии <b>→</b></span>
+                <span className="diagram-node">Банк</span>
+              </div>
+              <div className="diagram-divider" />
+              <div className="diagram-row diagram-row-reverse">
+                <span className="diagram-node diagram-node-primary">Вы</span>
+                <span className="diagram-arrow"><b>←</b> Выпуск гарантии</span>
+                <span className="diagram-node">Банк</span>
+              </div>
+              <div className="diagram-service">
+                <span className="brand-mark brand-mark-small" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <p><strong>ТЕНДЕРИО</strong> проверяет, подаёт и сопровождает заявку</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section faq-section" id="faq">
+          <div className="shell faq-layout">
+            <div className="faq-heading">
+              <p className="eyebrow">Вопросы и ответы</p>
+              <h2>Коротко о главном</h2>
+              <p>Без мелкого шрифта и обещаний, которые зависят от решения банка.</p>
+              <a className="text-link" href="#request">
+                Задать свой вопрос <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className="faq-list">
+              {faq.map((item, index) => (
+                <details className="faq-item" key={item.question} open={index === 0}>
+                  <summary>
+                    <span>{item.question}</span>
+                    <span className="faq-toggle" aria-hidden="true" />
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="request-section" id="request">
+          <div className="shell request-layout">
+            <div className="request-copy">
+              <p className="eyebrow eyebrow-on-dark">Начнём с параметров сделки</p>
+              <h2>Рассчитайте гарантию по вашей закупке</h2>
+              <p>
+                Для предварительной оценки достаточно нескольких исходных данных.
+                Точный список документов зависит от выбранного банка.
+              </p>
+              <dl className="request-needs">
+                <div><dt>01</dt><dd>ИНН организации или ИП</dd></div>
+                <div><dt>02</dt><dd>Номер закупки или проект договора</dd></div>
+                <div><dt>03</dt><dd>Сумма и срок гарантии</dd></div>
+              </dl>
+            </div>
+
+            <LeadForm />
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer" id="privacy">
+        <div className="shell footer-top">
+          <a className="brand brand-footer" href="#top" aria-label="ТЕНДЕРИО — наверх">
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>ТЕНДЕРИО</span>
+          </a>
+          <p>Банковские гарантии для бизнеса.</p>
+          <nav aria-label="Навигация в подвале">
+            <a href="#types">Виды гарантий</a>
+            <a href="#process">Как всё проходит</a>
+            <a href="#cases">Сложные случаи</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+        <div className="shell footer-legal">
+          <p>
+            Информация на сайте не является публичной офертой. Сервис не является
+            кредитной организацией и не выпускает банковские гарантии. Решение о выдаче,
+            размере комиссии и составе документов принимает банк.
+          </p>
+          <p>
+            Персональные данные из формы используются только для обработки запроса и
+            уточнения параметров заявки.
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
